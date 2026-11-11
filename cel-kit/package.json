@@ -1,0 +1,16 @@
+{
+  "name": "cel-kit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Cel-shaded anime look in pure 2D canvas: dusk light, matte clay Clawd, props that stay in hand, vertical paper-strip lyrics",
+  "scripts": {
+    "sheet": "node render.mjs --sheet=12,27,36,46,66,81,102,140,149,194,200,212 --cols=4 --w=480 --out=out/check/sheet.jpg",
+    "lyrics": "node tools/lrc.mjs lyrics.lrc",
+    "video": "node render.mjs --frames --workers=4 && node render.mjs --encode --out=out/video.mp4"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.11.0"
+  }
+}

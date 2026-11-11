@@ -1,0 +1,17 @@
+{
+  "name": "zoumadeng-kit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Paper-cut lantern animation: layered silhouettes lit by a candle, rolled into a turning cylinder, plus a 3/4 waltz score and mix",
+  "scripts": {
+    "sheet": "node render.mjs --sheet=6,16,30,48,66,86,100,112,126,140 --cols=5 --w=384 --out=out/check/sheet.jpg",
+    "stems": "node tools/stems.mjs",
+    "mix": "python -I tools/mixdesk.py music/mix.py",
+    "video": "node render.mjs --frames --workers=4 && node render.mjs --encode --audio=out/music/yiquan.wav --out=out/yiquan.mp4"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.11.0"
+  }
+}

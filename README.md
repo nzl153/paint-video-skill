@@ -8,6 +8,36 @@
 
 ## 用它做的片子
 
+### 《八音盒纸带》· 赛璐珞 MV
+
+4 分 16 秒，42 个镜头，配一首有版权的流行歌。电车终点站旁有一家修八音盒的小店。一个躲雨的女孩抱着坏掉的八音盒进来，从那以后，她每来一次，他就在一条空白纸带上偷偷打一个孔：孔是声音，空白是她的沉默。烟火节那晚，他把攒了一年的纸带摇给她听，纸带走到头，曲子断在半截；她把盒子推回来，亮出一张画着火车的车票。冬天，他把这条长到绕满整间屋子的纸带一刀剪断，举到灯前，满屋光点拼出她的侧脸；再从头摇到尾，孔经过的地方响一下，大段空白滑过去，什么都没有。
+
+画面是纯 2D canvas 的赛璐珞质感：色线、平涂、一档硬阴影加轮廓光，整片是黄昏光，有窗格光斑、体积光、浮尘和长影子，Clawd 是哑光陶土质感。道具一律经手：用手臂反算站位，够不着就让角色走过去或者搭梯子。字幕是竖排的纸条，和片里的纸带是同一种纸。画面代码都在 `cel-kit/`。
+
+![八音盒纸带](docs/bayinhe.webp)
+
+<details>
+<summary>全片一览</summary>
+
+![八音盒纸带全片](docs/bayinhe_sheet.jpg)
+
+</details>
+
+### 《一圈》· 走马灯
+
+2 分 34 秒。一盏纸雕走马灯里，纸骑手追一只发光的鹿，春夏秋冬追了一整圈都没追上；烛火将尽时他停下回头，鹿从身后走了回来。镜头从夜里的屋子推进灯里，最后又退出来，让灯里的影子投满整间屋子。
+
+画面是纯 2D canvas：烛光打底，一层层剪纸叠上去，每叠一层先把光糊一下，远处又亮又虚、近处又黑又实；彩色玻璃纸只透自己的颜色；最后整幅卷成圆柱。一季一套底光色。配乐也是代码写的 3/4 圆舞曲，八音盒、独奏小提琴、VSCO2 弦乐，分轨后过一个自己写的混音台；画面和乐谱共用一张变速的小节表。画面、配乐和混音配置都在 `zoumadeng-kit/`。
+
+![一圈](docs/yiquan.webp)
+
+<details>
+<summary>全片一览</summary>
+
+![一圈全片](docs/yiquan_sheet.jpg)
+
+</details>
+
 ### 《一口》· 共点蒙太奇
 
 25.8 秒。一只甜甜圈几乎铺满画面，孔里一个牛仔骑着马一路狂奔。每一拍孔里换一种画风，外圈晚一拍接过孔里刚用过的那种：素描、水墨、木刻、波普、油画、像素、彩色玻璃、洞穴壁画、蓝图、浮世绘、刺绣、水彩、X 光、剪纸、示波器、马赛克、热成像、蜡笔、青花瓷、橡皮管动画、点彩、黏土，24 种画风一路接力，外圈的东西也跟着变成胶带、圆相、眼睛、玫瑰窗。中途在迈布里奇那张奔马老照片上急刹，最后回到甜甜圈，镜头拉远，被咬了一口。
@@ -162,11 +192,11 @@
 
 ![拾星](docs/shixing.webp)
 
-两部 MV 的歌有版权，仓库里不带音频和歌词。上面的预览都是无声画面；《两只手》的锣鼓是合成的，跑一下 `piying-kit/sound/synth.py` 就能生成；《用光，打开大脑》的声效和旁白分别跑 `explainer-kit/tools/audio.js`、`tools/voice.js` 生成；《远光》的配乐跑 `prints-kit` 里的 `npm run audio` 生成；《一滴墨》的配乐按 `fluid-kit` 的说明下好鼓采样后，跑 `npm run stems` 和 `npm run mix` 生成；《沙漏》《页边》的配乐分别跑 `sand-kit`、`doodle-kit` 里的 `npm run audio` 生成；《一口》的配乐按 `fluid-kit` 的办法装好鼓采样后，跑 `montage-kit` 里的 `npm run audio` 生成。
+《琵琶曲》《呆头鸟》《八音盒纸带》三部 MV 的歌有版权，仓库里不带音频和歌词（《八音盒纸带》的字幕换成了自己写的示例词）。上面的预览都是无声画面；《两只手》的锣鼓是合成的，跑一下 `piying-kit/sound/synth.py` 就能生成；《用光，打开大脑》的声效和旁白分别跑 `explainer-kit/tools/audio.js`、`tools/voice.js` 生成；《远光》的配乐跑 `prints-kit` 里的 `npm run audio` 生成；《一滴墨》的配乐按 `fluid-kit` 的说明下好鼓采样后，跑 `npm run stems` 和 `npm run mix` 生成；《沙漏》《页边》的配乐分别跑 `sand-kit`、`doodle-kit` 里的 `npm run audio` 生成；《一口》的配乐按 `fluid-kit` 的办法装好鼓采样后，跑 `montage-kit` 里的 `npm run audio` 生成；《一圈》的配乐跑 `zoumadeng-kit` 里的 `npm run stems` 和 `npm run mix` 生成。
 
 ## 它教给 agent 什么
 
-- **八套制作引擎**
+- **十二套制作引擎**
   - 水彩、水墨：p5.js + p5.brush，基于 [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase)，速度随镜头复杂度波动较大。
   - 蜡笔绘本：本仓库自写的 2D canvas 引擎 `crayon-kit/`，每帧 10–50ms。
   - 皮影：自写的 2D canvas 引擎 `piying-kit/`，每帧 2–10ms，锣鼓用代码合成。
@@ -177,6 +207,8 @@
   - 沙画：WebGL2 沙子高度场 `sand-kit/`，撒、划、推、休止角、沙帘，底光透沙，每帧约 90ms 起，只能顺序渲染。
   - 作业本涂鸦：自写的 2D canvas 引擎 `doodle-kit/`，圆珠笔、彩铅排线、假手写和带影子的实物笔，整页预渲成贴图，每帧 2–10ms。
   - 共点蒙太奇：`montage-kit/`，两层画风错拍接力，24 种画风共用一套骨架，Node + @napi-rs/canvas 直接出帧。
+  - 走马灯：自写的 2D canvas 引擎 `zoumadeng-kit/`，多层剪纸透烛光、卷成圆柱，灯外推进灯里，每帧 3–20ms。
+  - 赛璐珞：自写的 2D canvas 引擎 `cel-kit/`，黄昏光的质感层、哑光陶土 Clawd、手臂反算站位让道具经手、竖排纸条字幕，每帧约 25ms。
 - **自己写配乐**：Tone.js 加真乐器采样（含 VSCO2 真管弦乐），不用合成音色；三层编曲、密度曲线、全曲只留一个高点、人性化；无头 Chrome 离线导出、两遍响度标准化；画面按拍子对齐。古典 + 摇滚的曲子另有多力度轮换的真鼓、分轨导出和一个自写的混音台（均衡、压缩、饱和、卷积混响、按段对齐响度、限幅）。
 - **导演手册**：景别、轴线和 30 度规则、剪辑点、「停、爆、停」的节奏、构图和视线、角色表演、动作戏原则，最后是一张分镜检查表。写给只会照指令做的模型也能用。
 - **做片子的规矩**：每个镜头只让观众看一件事、先有原因再有反应；给「看懂」留时间；每个接缝都有转场；画面不写字；丰富但不廉价，不撒火花填空。
@@ -190,7 +222,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `paint-video/` | skill 本体。`SKILL.md` 短片入门，`mv-workflow.md` 长片与 MV 流程，`crayon.md` 蜡笔画风，`piying.md` 皮影，`wushan.md` 设色打斗，`directing.md` 导演手册（分镜、景别、轴线、剪辑、节奏、表演，各画风通用），`explainer.md` 科普讲解片，`prints.md` 版画系列，`fluid.md` 流体彩墨 MV，`sand.md` 沙画，`doodle.md` 作业本涂鸦，`montage.md` 共点蒙太奇，`music.md` 自己写配乐 |
+| `paint-video/` | skill 本体。`SKILL.md` 短片入门，`mv-workflow.md` 长片与 MV 流程，`crayon.md` 蜡笔画风，`piying.md` 皮影，`wushan.md` 设色打斗，`directing.md` 导演手册（分镜、景别、轴线、剪辑、节奏、表演，各画风通用），`explainer.md` 科普讲解片，`prints.md` 版画系列，`fluid.md` 流体彩墨 MV，`sand.md` 沙画，`doodle.md` 作业本涂鸦，`montage.md` 共点蒙太奇，`zoumadeng.md` 走马灯，`cel.md` 赛璐珞，`music.md` 自己写配乐 |
 | `crayon-kit/` | 蜡笔引擎、角色（3 头身小人和呆头鸟）、零件库、16 秒 demo、歌词字幕工具 |
 | `piying-kit/` | 皮影引擎、带操纵杆的关节小人、60 秒短片《两只手》全部代码和分镜、锣鼓合成器 |
 | `inkfight-kit/` | 设色水墨引擎、勾线平涂的人体骨架、19.5 秒打斗短片《试拳》全部代码、算关节坐标的 `probe.mjs`、24 招的招式库 `moves.js`（`plan()` 按接触时刻拼招，附一段示范对打） |
@@ -200,6 +232,8 @@
 | `sand-kit/` | WebGL 沙画引擎、75 秒短片《沙漏》全部画面代码、照画面写的配乐和离线导出 |
 | `doodle-kit/` | 圆珠笔和彩铅的 2D canvas 引擎、38 秒短片《页边》全部画面代码和分镜、跟着动作写的配乐和离线导出 |
 | `montage-kit/` | 双层画风接力引擎、解剖级奔马骨架、24 种画风、25.8 秒短片《一口》全部代码、配乐和音效 |
+| `zoumadeng-kit/` | 走马灯引擎、剪纸马和鹿的四足骨架、2:34 短片《一圈》全部代码和分镜、圆舞曲乐谱、分轨导出和混音台 |
+| `cel-kit/` | 赛璐珞引擎、哑光陶土 Clawd（四个视角、围巾和毛线帽）、七处黄昏布景、手臂 IK、4:16 MV《八音盒纸带》全部画面代码和分镜、竖排纸条字幕和 LRC 转换工具 |
 | `examples/brush/` | 《拾星》《落款》的场景代码，放进 ClaudeAnimationBase 就能跑 |
 | `tools/` | `analyze.py` 节拍与段落分析，`make_shotlist.py` 拍号逐镜表模板 |
 | `docs/` | README 用的预览图 |
@@ -221,8 +255,10 @@ cd paint-video-skill
 - 皮影锣鼓合成：Python 3、numpy、scipy
 - 科普片旁白：Python 3、`pip install edge-tts`（要能连上微软语音服务，必要时设 `TTS_PROXY`）
 - 节拍分析：再加 scipy、matplotlib
+- 走马灯的混音：Python 3、numpy、scipy；厅堂混响默认是算出来的，想用原片那份 Bricasti M7 脉冲响应（Samplicity 免费库）就自己下载，用环境变量 `HALL_IR` 指过去
+- 赛璐珞字幕用系统里的华文仿宋，没有时退到仿宋或楷体
 - 流体彩墨的配乐：Python 3、numpy、scipy；鼓采样要自己下 [DRSKit 2.1](https://drumgizmo.org/wiki/doku.php?id=kits:drskit)（约 2.6 GB），解压后跑 `python -I tools/drs_build.py <解压目录> samples/drs`。只看画面不用下；改了乐谱要重导音符表（`npm run events`）时也得先装好鼓包
-- 版画、流体、沙画、涂鸦、共点蒙太奇的配乐第一次导出时要联网，从 jsDelivr 下载 Tone.js 和乐器采样（版画、沙画各约 200MB），之后从各自的 `.cache/` 读
+- 版画、流体、沙画、涂鸦、共点蒙太奇、走马灯的配乐第一次导出时要联网，从 jsDelivr 下载 Tone.js 和乐器采样（版画、沙画各约 200MB），之后从各自的 `.cache/` 读
 - 水彩画风：另外 clone [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase) 并 `npm install`
 
 ## 先跑一下蜡笔 demo
@@ -263,6 +299,8 @@ RTX 4060 笔记本上实测：
 | 沙画 | 约 90ms，长树那段几百毫秒 | 75 秒正片加 3 秒余音共 78 秒，2340 帧，单进程顺序渲染约 25 分钟 |
 | 作业本涂鸦 | 2–10ms（第一帧建整页贴图约 1 秒） | 38 秒 912 帧，4 进程约 40 秒 |
 | 共点蒙太奇 | 约 100ms | 25.8 秒 774 帧，单进程直出 MP4 约 1.5 分钟 |
+| 走马灯 | 3–20ms | 2:34 共 3703 帧，4 进程约 5 分钟 |
+| 赛璐珞 | 约 25ms | 4:16 共 6144 帧，4 进程约 10 分钟 |
 | 字幕层 | — | 整片 6 进程加合成约 3–8 分钟 |
 
 ## 致谢
