@@ -1,0 +1,17 @@
+{
+  "name": "toon-kit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "90s American cartoon opening in pure 2D canvas: thick outlines, flat fills, freeze-frame cards, whip pans, and a channel-hopping run through four art styles",
+  "scripts": {
+    "sheet": "node render.mjs --sheet=2,6,10,14,19,23,27,31,36,41,47,53 --cols=4 --w=480 --out=out/check/sheet.jpg",
+    "cast": "node render.mjs --loop=sheet --stills=0 --out=out/cast",
+    "audio": "node tools/audio.mjs",
+    "video": "node render.mjs --frames --workers=4 && node render.mjs --encode --audio=out/toon.wav --out=out/toon.mp4"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.11.0"
+  }
+}

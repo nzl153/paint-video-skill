@@ -1,6 +1,6 @@
 ---
 name: paint-video
-description: 用代码做手绘风格的动画短片：水彩、水墨用 p5.js + p5.brush，蜡笔绘本用自写的 2D canvas 蜡笔引擎，皮影用自写的皮影引擎，打斗用自写的设色水墨引擎；逐帧画，无头 Chrome 渲染，ffmpeg 合成 MP4。用户说「做个短片 / 动画 / MV / 开场动画 / 十几秒的视频」时用这份；配整首歌的长片或 MV 另看同目录的 mv-workflow.md，蜡笔画风看 crayon.md，皮影看 piying.md，打斗和雾山五行风看 wushan.md，科普讲解片（原理科普、HTML 演示 + 代码合成声效 + edge-tts 配音，允许字幕和标注）看 explainer.md。版画系列（孔版、铜版、大理石纹、蓝晒、网点、植物图版，SVG 生成，每段一种工艺）看 prints.md；音符驱动的流体彩墨 MV（WebGL 流体、抽象、不画人）看 fluid.md；沙画（灯箱上的沙底下透光、一幅抹成下一幅，WebGL 高度场）看 sand.md；作业本涂鸦（圆珠笔勾线 + 彩铅排线 + 手机俯拍的作业本，涂鸦小东西活过来，带实物笔和影子）看 doodle.md；共点蒙太奇（同一个形状始终落在画面同一点，快切或画风接力）看 montage.md；走马灯（纸雕灯里的多层剪纸被烛光透过、卷成圆柱转，灯外推进灯里，适合绕圈的故事）看 zoumadeng.md；赛璐珞动画质感（清晰清新、黄昏光、哑光陶土 Clawd、道具经手的叙事 MV、竖排纸条字幕）看 cel.md；要自己写配乐（Tone.js + 真乐器采样含 VSCO2 管弦乐和真鼓，离线导出，分轨加自写混音台，按拍对画面）看 music.md。
+description: 用代码做手绘风格的动画短片：水彩、水墨用 p5.js + p5.brush，蜡笔绘本用自写的 2D canvas 蜡笔引擎，皮影用自写的皮影引擎，打斗用自写的设色水墨引擎；逐帧画，无头 Chrome 渲染，ffmpeg 合成 MP4。用户说「做个短片 / 动画 / MV / 开场动画 / 十几秒的视频」时用这份；配整首歌的长片或 MV 另看同目录的 mv-workflow.md，蜡笔画风看 crayon.md，皮影看 piying.md，打斗和雾山五行风看 wushan.md，科普讲解片（原理科普、HTML 演示 + 代码合成声效 + edge-tts 配音，允许字幕和标注）看 explainer.md。版画系列（孔版、铜版、大理石纹、蓝晒、网点、植物图版，SVG 生成，每段一种工艺）看 prints.md；音符驱动的流体彩墨 MV（WebGL 流体、抽象、不画人）看 fluid.md；沙画（灯箱上的沙底下透光、一幅抹成下一幅，WebGL 高度场）看 sand.md；作业本涂鸦（圆珠笔勾线 + 彩铅排线 + 手机俯拍的作业本，涂鸦小东西活过来，带实物笔和影子）看 doodle.md；共点蒙太奇（同一个形状始终落在画面同一点，快切或画风接力）看 montage.md；走马灯（纸雕灯里的多层剪纸被烛光透过、卷成圆柱转，灯外推进灯里，适合绕圈的故事）看 zoumadeng.md；赛璐珞动画质感（清晰清新、黄昏光、哑光陶土 Clawd、道具经手的叙事 MV、竖排纸条字幕）看 cel.md；90 年代美式动画片头（粗描边平涂、定格大头照、甩镜抖动拖影、串台换画风：黑白胶片、漫画、设定稿、8-bit）看 toon.md；要自己写配乐（Tone.js + 真乐器采样含 VSCO2 管弦乐和真鼓，离线导出，分轨加自写混音台，按拍对画面）看 music.md。
 ---
 
 # 手绘动画短片
@@ -23,12 +23,13 @@ description: 用代码做手绘风格的动画短片：水彩、水墨用 p5.js 
 | 共点蒙太奇（画风接力） | Node + @napi-rs/canvas 直接出帧，不开浏览器 | 本仓库的 `montage-kit/`，见 `montage.md` |
 | 走马灯（纸雕灯、烛光透剪纸） | 纯 2D canvas，每帧 3–20ms；配乐用 Tone.js 加真乐器采样，分轨后过混音台 | 本仓库的 `zoumadeng-kit/`，见 `zoumadeng.md` |
 | 赛璐珞（清晰动画质感、叙事 MV） | 纯 2D canvas，每帧约 25ms | 本仓库的 `cel-kit/`，见 `cel.md` |
+| 90 年代美式动画片头（粗描边、定格大头照、串台） | 纯 2D canvas，每帧 5–220ms；配乐用 Tone.js 加真乐器采样和真鼓 | 本仓库的 `toon-kit/`，见 `toon.md` |
 
 参照作品：[PDoomVideo](https://github.com/JohnHeibel/PDoomVideo)，一支两分半的 MV，由 Claude 在 Claude Code 里生成。那个仓库没有许可证，只能学，不能拿代码去发布；ClaudeAnimationBase 是同一作者后来整理出的 MIT 底座。
 
 ## 环境
 
-- 这份 skill 来自 [paint-video-skill](https://github.com/nzl153/paint-video-skill) 仓库。文中的 `crayon-kit/`、`piying-kit/`、`inkfight-kit/`、`explainer-kit/`、`prints-kit/`、`fluid-kit/`、`sand-kit/`、`doodle-kit/`、`montage-kit/`、`zoumadeng-kit/`、`cel-kit/`、`examples/`、`tools/` 都在那个仓库里，不在 skill 目录下；本机找不到就问用户仓库 clone 在哪，或者重新 clone 一份。
+- 这份 skill 来自 [paint-video-skill](https://github.com/nzl153/paint-video-skill) 仓库。文中的 `crayon-kit/`、`piying-kit/`、`inkfight-kit/`、`explainer-kit/`、`prints-kit/`、`fluid-kit/`、`sand-kit/`、`doodle-kit/`、`montage-kit/`、`zoumadeng-kit/`、`cel-kit/`、`toon-kit/`、`examples/`、`tools/` 都在那个仓库里，不在 skill 目录下；本机找不到就问用户仓库 clone 在哪，或者重新 clone 一份。
 - Node 22.12 以上，Chrome 或 Chromium（找不到时给 `render.mjs` 传 `--chrome=<路径>`，或设 `CHROME_PATH`），ffmpeg 在 PATH 里。
 - 字幕工具要 Python 3 和 numpy、Pillow。
 - `npm install` 会下载并执行第三方代码，装之前先问用户。开新项目时把已经装好的模板目录连 `node_modules` 一起复制，就不用每次重装。
@@ -186,6 +187,10 @@ Clawd 捧着空罐子接住掉下来的星星，一罐星光把夜色一点点�
 ## 第十二套：赛璐珞（清晰动画质感，黄昏光，叙事 MV）
 
 要「清晰」「动画感」「清新」，或者要做有地点、有道具、有人物关系的叙事 MV 时，**读同目录的 `cel.md`**。底座是 `cel-kit/`（《八音盒纸带》，4:16，42 个镜头）。色线、平涂、一档硬阴影加轮廓光，没有纸纹；整片黄昏调色，窗格光斑、体积光、浮尘、长影子；Clawd 是哑光陶土质感。文档的重点是两次失败换来的规矩：道具一律经手（手臂 IK，够不着就挪人或搭梯子），看不见的东西也要合理，核心设定要用看得见的动作演出来，字幕是竖排纸条。
+
+## 第十三套：90 年代美式动画片头（粗描边平涂，定格大头照，串台换画风）
+
+要卡通片头、美式动画、几个角色挨个亮相再追逐打闹、片名砸下来，或者要做复古卡通广告时，**读同目录的 `toon.md`**。底座是 `toon-kit/`（《乱跑三人组》，56 秒，17 个镜头，自写冲浪摇滚主题曲）。引擎是赛璐珞的 cel.js 加自写的角色骨架 toon.js：粗外轮廓细内线、三指手套手、角度驱动的四肢、跟着表情变的眉眼嘴。招牌是定格大头照（推近、放射线背景、贴纸白边、名字弹进来）、关键帧加抖动加拖影的镜头系统、整层后处理换画风（黑白胶片、漫画网点、设定稿线稿、8-bit 像素）。人设先出设定图让用户挑，文档里记了打样时被打回的几次：丑、手和胳膊分开、手像个圆。
 
 ## 自己写配乐
 
