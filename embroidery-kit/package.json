@@ -1,0 +1,17 @@
+{
+  "name": "embroidery-kit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Embroidery on a hoop, stitch by stitch: satin and long-and-short shading, stem stitch, French knots, woven fabric; the finished bird comes alive and flies off the cloth",
+  "scripts": {
+    "sheet": "node render.mjs --sheet=3,12,24,34,46,56,60,63,68,78,86,92 --cols=4 --w=480 --out=out/check/sheet.jpg",
+    "lyrics": "node tools/lrc.mjs lyrics.lrc",
+    "video": "node render.mjs --frames --workers=4 && node render.mjs --encode --out=out/video.mp4"
+  },
+  "dependencies": {
+    "@fontsource/ma-shan-zheng": "^5.2.0",
+    "puppeteer-core": "^25.11.0"
+  }
+}

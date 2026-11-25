@@ -8,6 +8,21 @@
 
 ## 用它做的片子
 
+### 《绣鸟》· 刺绣 MV
+
+95 秒，16 个镜头。木绷子上绷着白绢，针沿着蓝色底稿一针一针绣出青花梅瓶、梅枝和一只红胸小鸟。点睛那一针落下，线一断，鸟活了过来：眨眼、歪头、从布上掀起来，在绷子里绕一圈，啄掉一片花瓣，然后飞出绷子。布上只剩针眼和底稿。光慢慢变暖，最后一句，它飞回原来的位置，冲镜头眯起眼睛。
+
+画面是纯 2D canvas：每一针都是一个对象，丝光按针的方向算；平针加长短针做晕色，梗针做枝，打籽做花心；布是逐根经纬线织出来的，绷子有木纹。字幕是竖排的绣线字，唱到哪个字绣哪个字，自动找画面上的空白处放，绝不压住任何东西。原片配的是一首有版权的歌，kit 里不带音频和原歌词，字幕换成了自己写的示例词。画面代码和分镜都在 `embroidery-kit/`。
+
+![绣鸟](docs/xiuniao.webp)
+
+<details>
+<summary>全片一览</summary>
+
+![绣鸟全片](docs/xiuniao_sheet.jpg)
+
+</details>
+
 ### 《乱跑三人组》· 90 年代美式动画片头
 
 56 秒，17 个镜头。斑仔的红帽子被一阵风吹走，豆豆、阿飞、斑仔一路追，每个人亮相时画面定格成一张大头照，名字弹进来。帽子钻进一面电视墙，三个人跟着跳进去，一个台换一种画风：黑白橡皮管动画、漫画格、设定稿线稿、8-bit 像素。最后片名砸下来，把刚追回的帽子又砸飞了。
@@ -207,11 +222,11 @@
 
 ![拾星](docs/shixing.webp)
 
-《琵琶曲》《呆头鸟》《八音盒纸带》三部 MV 的歌有版权，仓库里不带音频和歌词（《八音盒纸带》的字幕换成了自己写的示例词）。上面的预览都是无声画面；《两只手》的锣鼓是合成的，跑一下 `piying-kit/sound/synth.py` 就能生成；《用光，打开大脑》的声效和旁白分别跑 `explainer-kit/tools/audio.js`、`tools/voice.js` 生成；《远光》的配乐跑 `prints-kit` 里的 `npm run audio` 生成；《一滴墨》的配乐按 `fluid-kit` 的说明下好鼓采样后，跑 `npm run stems` 和 `npm run mix` 生成；《沙漏》《页边》的配乐分别跑 `sand-kit`、`doodle-kit` 里的 `npm run audio` 生成；《一口》的配乐按 `fluid-kit` 的办法装好鼓采样后，跑 `montage-kit` 里的 `npm run audio` 生成；《一圈》的配乐跑 `zoumadeng-kit` 里的 `npm run stems` 和 `npm run mix` 生成；《乱跑三人组》的主题曲按 `fluid-kit` 的办法装好鼓采样后，跑 `toon-kit` 里的 `npm run audio` 生成。
+《琵琶曲》《呆头鸟》《八音盒纸带》《绣鸟》四部 MV 的歌有版权，仓库里不带音频和歌词（《八音盒纸带》《绣鸟》的字幕换成了自己写的示例词）。上面的预览都是无声画面；《两只手》的锣鼓是合成的，跑一下 `piying-kit/sound/synth.py` 就能生成；《用光，打开大脑》的声效和旁白分别跑 `explainer-kit/tools/audio.js`、`tools/voice.js` 生成；《远光》的配乐跑 `prints-kit` 里的 `npm run audio` 生成；《一滴墨》的配乐按 `fluid-kit` 的说明下好鼓采样后，跑 `npm run stems` 和 `npm run mix` 生成；《沙漏》《页边》的配乐分别跑 `sand-kit`、`doodle-kit` 里的 `npm run audio` 生成；《一口》的配乐按 `fluid-kit` 的办法装好鼓采样后，跑 `montage-kit` 里的 `npm run audio` 生成；《一圈》的配乐跑 `zoumadeng-kit` 里的 `npm run stems` 和 `npm run mix` 生成；《乱跑三人组》的主题曲按 `fluid-kit` 的办法装好鼓采样后，跑 `toon-kit` 里的 `npm run audio` 生成。
 
 ## 它教给 agent 什么
 
-- **十三套制作引擎**
+- **十四套制作引擎**
   - 水彩、水墨：p5.js + p5.brush，基于 [ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase)，速度随镜头复杂度波动较大。
   - 蜡笔绘本：本仓库自写的 2D canvas 引擎 `crayon-kit/`，每帧 10–50ms。
   - 皮影：自写的 2D canvas 引擎 `piying-kit/`，每帧 2–10ms，锣鼓用代码合成。
@@ -225,6 +240,7 @@
   - 走马灯：自写的 2D canvas 引擎 `zoumadeng-kit/`，多层剪纸透烛光、卷成圆柱，灯外推进灯里，每帧 3–20ms。
   - 赛璐珞：自写的 2D canvas 引擎 `cel-kit/`，黄昏光的质感层、哑光陶土 Clawd、手臂反算站位让道具经手、竖排纸条字幕，每帧约 25ms。
   - 90 年代美式动画片头：`toon-kit/`，在赛璐珞引擎上加了卡通角色骨架、定格大头照、关键帧加抖动加拖影的镜头系统、整层后处理换画风，每帧 5–220ms。
+  - 刺绣：自写的 2D canvas 引擎 `embroidery-kit/`，逐针生成平针、长短针、梗针、打籽，丝光按针向算，绣好的鸟按部位变换活过来，竖排绣线字幕自动避让画面，每帧 15–40ms。
 - **自己写配乐**：Tone.js 加真乐器采样（含 VSCO2 真管弦乐），不用合成音色；三层编曲、密度曲线、全曲只留一个高点、人性化；无头 Chrome 离线导出、两遍响度标准化；画面按拍子对齐。古典 + 摇滚的曲子另有多力度轮换的真鼓、分轨导出和一个自写的混音台（均衡、压缩、饱和、卷积混响、按段对齐响度、限幅）。
 - **导演手册**：景别、轴线和 30 度规则、剪辑点、「停、爆、停」的节奏、构图和视线、角色表演、动作戏原则，最后是一张分镜检查表。写给只会照指令做的模型也能用。
 - **做片子的规矩**：每个镜头只让观众看一件事、先有原因再有反应；给「看懂」留时间；每个接缝都有转场；画面不写字；丰富但不廉价，不撒火花填空。
@@ -238,7 +254,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `paint-video/` | skill 本体。`SKILL.md` 短片入门，`mv-workflow.md` 长片与 MV 流程，`crayon.md` 蜡笔画风，`piying.md` 皮影，`wushan.md` 设色打斗，`directing.md` 导演手册（分镜、景别、轴线、剪辑、节奏、表演，各画风通用），`explainer.md` 科普讲解片，`prints.md` 版画系列，`fluid.md` 流体彩墨 MV，`sand.md` 沙画，`doodle.md` 作业本涂鸦，`montage.md` 共点蒙太奇，`zoumadeng.md` 走马灯，`cel.md` 赛璐珞，`toon.md` 90 年代美式动画片头，`music.md` 自己写配乐 |
+| `paint-video/` | skill 本体。`SKILL.md` 短片入门，`mv-workflow.md` 长片与 MV 流程，`crayon.md` 蜡笔画风，`piying.md` 皮影，`wushan.md` 设色打斗，`directing.md` 导演手册（分镜、景别、轴线、剪辑、节奏、表演，各画风通用），`explainer.md` 科普讲解片，`prints.md` 版画系列，`fluid.md` 流体彩墨 MV，`sand.md` 沙画，`doodle.md` 作业本涂鸦，`montage.md` 共点蒙太奇，`zoumadeng.md` 走马灯，`cel.md` 赛璐珞，`toon.md` 90 年代美式动画片头，`embroidery.md` 刺绣，`music.md` 自己写配乐 |
 | `crayon-kit/` | 蜡笔引擎、角色（3 头身小人和呆头鸟）、零件库、16 秒 demo、歌词字幕工具 |
 | `piying-kit/` | 皮影引擎、带操纵杆的关节小人、60 秒短片《两只手》全部代码和分镜、锣鼓合成器 |
 | `inkfight-kit/` | 设色水墨引擎、勾线平涂的人体骨架、19.5 秒打斗短片《试拳》全部代码、算关节坐标的 `probe.mjs`、24 招的招式库 `moves.js`（`plan()` 按接触时刻拼招，附一段示范对打） |
@@ -251,6 +267,7 @@
 | `zoumadeng-kit/` | 走马灯引擎、剪纸马和鹿的四足骨架、2:34 短片《一圈》全部代码和分镜、圆舞曲乐谱、分轨导出和混音台 |
 | `cel-kit/` | 赛璐珞引擎、哑光陶土 Clawd（四个视角、围巾和毛线帽）、七处黄昏布景、手臂 IK、4:16 MV《八音盒纸带》全部画面代码和分镜、竖排纸条字幕和 LRC 转换工具 |
 | `toon-kit/` | 卡通角色骨架、三个角色的人设图和表情手势表、跑跳循环、定格卡和镜头系统、四种画风后处理、56 秒片头《乱跑三人组》全部代码和分镜、主题曲乐谱和离线导出 |
+| `embroidery-kit/` | 刺绣引擎（布纹和绷子、针脚画法、针和线、三种针法生成）、95 秒 MV《绣鸟》全部画面代码和分镜、竖排绣线字幕和 LRC 转换工具 |
 | `examples/brush/` | 《拾星》《落款》的场景代码，放进 ClaudeAnimationBase 就能跑 |
 | `tools/` | `analyze.py` 节拍与段落分析，`make_shotlist.py` 拍号逐镜表模板 |
 | `docs/` | README 用的预览图 |
@@ -320,6 +337,7 @@ RTX 4060 笔记本上实测：
 | 走马灯 | 3–20ms | 2:34 共 3703 帧，4 进程约 5 分钟 |
 | 赛璐珞 | 约 25ms | 4:16 共 6144 帧，4 进程约 10 分钟 |
 | 美式动画片头 | 5–220ms | 56 秒 1344 帧，4 进程约 3 分钟 |
+| 刺绣 | 15–40ms | 95 秒 2280 帧，4 进程约 2 分钟 |
 | 字幕层 | — | 整片 6 进程加合成约 3–8 分钟 |
 
 ## 致谢
